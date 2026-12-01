@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина РКИ (А2–В1): Нижний Новгород и Откос</title>
+    <style>
+        /* Базовые переменные в стилистике Волги и Нижегородского кремля */
+        :root {
+            --volga-deep: #1b3b6f;      /* Глубокий волжский синий */
+            --volga-blue: #2c5aa0;      /* Основной синий */
+            --volga-light: #e8f0fe;     /* Светло-голубой фон акцентов */
+            --kremlin-brick: #b84a39;   /* Терракотово-кирпичный (стены Кремля) */
+            --kremlin-hover: #99392b;   /* Темный кирпичный */
+            --kremlin-light: #fdf0ed;   /* Светло-терракотовый фон */
+            --bg-main: #f4f6f9;         /* Светлый нейтральный фон страницы */
+            --card-bg: #ffffff;         /* Фон карточек */
+            --text-dark: #1f2937;       /* Основной цвет текста */
+            --text-muted: #5a6577;      /* Вторичный текст */
+            --border-color: #d8e0ea;    /* Границы элементов */
+            --success-bg: #e6f4ea;      /* Фон правильного ответа */
+            --success-border: #1e8e3e;  /* Рамка правильного ответа */
+            --success-text: #137333;    /* Текст правильного ответа */
+            --error-bg: #fce8e6;        /* Фон ошибки */
+            --error-border: #d93025;    /* Рамка ошибки */
+            --error-text: #b31412;      /* Текст ошибки */
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+            --shadow: 0 4px 16px rgba(27, 59, 111, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.65;
+            padding-bottom: 60px;
+        }
+
+        /* Шапка страницы */
+        header {
+            background: linear-gradient(135deg, var(--volga-deep) 0%, var(--volga-blue) 70%, var(--kremlin-brick) 100%);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        header p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            opacity: 0.92;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        /* Панель прогресса (липкая сверху при прокрутке) */
+        .progress-bar-wrapper {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 18px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-info {
+            font-weight: 600;
+            color: var(--volga-deep);
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            flex: 1;
+            min-width: 180px;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--volga-blue), var(--kremlin-brick));
+            transition: width 0.4s ease;
+        }
+
+        /* Сворачиваемый блок с текстом для чтения */
+        .reading-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .reading-toggle-btn {
+            width: 100%;
+            background-color: var(--volga-deep);
+            color: #ffffff;
+            border: none;
+            padding: 16px 22px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.2s;
+        }
+
+        .reading-toggle-btn:hover {
+            background-color: #152e57;
+        }
+
+        .toggle-icon {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: transform 0.3s;
+        }
+
+        .reading-content {
+            padding: 24px;
+            display: block;
+        }
+
+        .reading-content.collapsed {
+            display: none;
+        }
+
+        /* Вкладки для Части 1, Части 2 и Словаря */
+        .text-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--kremlin-brick);
+            color: #ffffff;
+            border-color: var(--kremlin-brick);
+        }
+
+        .tab-panel {
+            display: none;
+            font-size: 1.02rem;
+            color: #26303e;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h3 {
+            color: var(--volga-deep);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .tab-panel p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .quote-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--kremlin-brick);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+        }
+
+        .quote-author {
+            display: block;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--volga-deep);
+            margin-top: 4px;
+            font-size: 0.92rem;
+        }
+
+        /* Подсветка сложных слов в тексте */
+        .vocab-highlight {
+            border-bottom: 2px dotted var(--kremlin-brick);
+            color: var(--volga-deep);
+            font-weight: 600;
+            cursor: help;
+        }
+
+        /* Словарь подсказок */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .glossary-item {
+            background-color: var(--volga-light);
+            border: 1px solid #c5d7f5;
+            border-radius: var(--radius-sm);
+            padding: 12px;
+        }
+
+        .glossary-word {
+            font-weight: 700;
+            color: var(--kremlin-brick);
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .glossary-def {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        /* Карточки заданий */
+        .task-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 26px;
+        }
+
+        .task-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--bg-main);
+        }
+
+        .task-badge {
+            background-color: var(--kremlin-light);
+            color: var(--kremlin-brick);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid #f2c4bd;
+        }
+
+        .task-score-pill {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-main);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .task-title {
+            font-size: 1.25rem;
+            color: var(--volga-deep);
+            margin-bottom: 6px;
+        }
+
+        .task-instruction {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 18px;
+        }
+
+        /* Задание 1: Multiple Choice */
+        .mc-question {
+            margin-bottom: 20px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: #fbfcfe;
+        }
+
+        .mc-question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .mc-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mc-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .mc-option:hover {
+            border-color: var(--volga-blue);
+            background-color: var(--volga-light);
+        }
+
+        .mc-option input[type="radio"] {
+            accent-color: var(--volga-deep);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Задание 2: True / False */
+        .tf-item {
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+            background-color: #fbfcfe;
+        }
+
+        .tf-statement {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .tf-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tf-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tf-btn:hover {
+            border-color: var(--volga-blue);
+        }
+
+        .tf-btn.selected {
+            background-color: var(--volga-deep);
+            color: #ffffff;
+            border-color: var(--volga-deep);
+        }
+
+        /* Задание 3 и 6: Сопоставление (Select dropdowns) */
+        .match-row {
+            display: grid;
+            grid-template-columns: 1fr minmax(220px, 280px);
+            gap: 14px;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            background-color: #fbfcfe;
+        }
+
+        .match-prompt {
+            font-size: 0.98rem;
+        }
+
+        select.quiz-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #b8c4d4;
+            border-radius: var(--radius-sm);
+            background-color: #ffffff;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        select.quiz-select:focus {
+            outline: none;
+            border-color: var(--volga-blue);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.15);
+        }
+
+        /* Задание 4: Заполнение пропусков (Cloze test) */
+        .word-bank {
+            background-color: var(--volga-light);
+            border: 1px dashed var(--volga-blue);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+        }
+
+        .word-bank-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--volga-deep);
+            margin-bottom: 8px;
+        }
+
+        .word-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-chip {
+            background-color: #ffffff;
+            border: 1px solid #b8c4d4;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--volga-deep);
+        }
+
+        .cloze-text {
+            background-color: #fbfcfe;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            line-height: 2.1;
+            font-size: 1.03rem;
+        }
+
+        .cloze-select {
+            display: inline-block;
+            padding: 4px 10px;
+            margin: 0 4px;
+            border: 1px solid var(--volga-blue);
+            border-radius: var(--radius-sm);
+            background-color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--volga-deep);
+            cursor: pointer;
+        }
+
+        /* Задание 5: Хронологический порядок (Ordering) */
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            background-color: #fbfcfe;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        .order-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--volga-deep);
+            color: #ffffff;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .order-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .order-controls {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .order-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--volga-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .order-btn:hover:not(:disabled) {
+            background-color: var(--volga-light);
+            border-color: var(--volga-blue);
+        }
+
+        .order-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Состояния проверки (Правильно / Неправильно) */
+        .is-correct {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success-border) !important;
+            color: var(--success-text);
+        }
+
+        .is-incorrect {
+            background-color: var(--error-bg) !important;
+            border-color: var(--error-border) !important;
+            color: var(--error-text);
+        }
+
+        .explanation-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .explanation-box.visible {
+            display: block;
+        }
+
+        .explanation-box.correct-exp {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border-left: 3px solid var(--success-border);
+        }
+
+        .explanation-box.error-exp {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border-left: 3px solid var(--error-border);
+        }
+
+        /* Кнопки действий в карточках */
+        .task-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .btn-check {
+            background-color: var(--volga-deep);
+            color: #ffffff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: var(--radius-sm);
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: var(--volga-blue);
+        }
+
+        .btn-reset {
+            background-color: #ffffff;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 11px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+        }
+
+        /* Итоговый блок результатов */
+        .final-summary-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f5fc 100%);
+            border: 2px solid var(--volga-blue);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-final {
+            background-color: var(--kremlin-brick);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(184, 74, 57, 0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-final:hover {
+            background-color: var(--kremlin-hover);
+        }
+
+        .btn-final:active {
+            transform: scale(0.98);
+        }
+
+        .final-result-box {
+            display: none;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .final-result-box.visible {
+            display: block;
+        }
+
+        .score-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background-color: var(--volga-deep);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            border: 5px solid var(--kremlin-brick);
+        }
+
+        .score-percent {
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .score-raw {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .praise-title {
+            font-size: 1.4rem;
+            color: var(--volga-deep);
+            margin-bottom: 8px;
+        }
+
+        .recommendation-text {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            font-size: 0.98rem;
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 680px) {
+            header h1 {
+                font-size: 1.45rem;
+            }
+            .match-row {
+                grid-template-columns: 1fr;
+            }
+            .task-card {
+                padding: 18px;
+            }
+            .order-item {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-badge">Русский как иностранный • Уровень А2–В1</div>
+    <h1>Нижний Новгород и Откос: интерактивная викторина</h1>
+    <p>Прочитайте текст о географии и истории Нижнего Новгорода и выполните 6 заданий на понимание прочитанного.</p>
+</header>
+
+<div class="container">
+
+    <!-- Индикатор прогресса -->
+    <div class="progress-bar-wrapper">
+        <div class="progress-info">Ваш прогресс: <span id="progress-score">0</span> из <span id="progress-total">21</span> баллов</div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Сворачиваемый блок «Текст для чтения» -->
+    <section class="reading-section">
+        <button class="reading-toggle-btn" id="toggle-reading-btn" aria-expanded="true">
+            <span>📖 Текст для чтения и словарь (нажмите, чтобы свернуть/развернуть)</span>
+            <span class="toggle-icon" id="toggle-icon">Свернуть ▲</span>
+        </button>
+
+        <div class="reading-content" id="reading-content">
+            <div class="text-tabs">
+                <button class="tab-btn active" data-tab="part1">Часть 1. Местоположение города</button>
+                <button class="tab-btn" data-tab="part2">Часть 2. Откос (Набережная)</button>
+                <button class="tab-btn" data-tab="glossary">Словарь (подсказки А2–В1)</button>
+            </div>
+
+            <!-- Часть 1 -->
+            <div class="tab-panel active" id="tab-part1">
+                <h3>Нижний Новгород – один из красивейших городов по его местоположению</h3>
+                <p>Красота местоположе́ния Нижнего Новгорода отмечалась многими. Впервые оказавшись в нашем городе, путешественники обычно отмечали ландша́фтную самобы́тность. Нижний Новгород находится на Русской равнине, но на его территории есть <span class="vocab-highlight" title="Большая разница между высокой и низкой точкой земли">перепа́ды высо́т</span>. Разница высотных отметок нагорной и заречной частей достигает более ста метров. Нижний Новгород живописно расположен по крутому нагорью над Волгой и Окой. Высокую гору венча́ет старый каменный кремль.</p>
+                
+                <p><strong>Высказывания о Нижнем Новгороде:</strong></p>
+                
+                <div class="quote-box">
+                    «Нижний Новгород, построенный великим князем Георгием Всеволодовичем, лежит под 56 градусом, 20 ½ минутами северной широты на правом берегу реки Волги и впадающей в нее под самым городом Оки. Соединение сих двух рек делает положение его наиприятнейшим и царственным: он достоин быть столицею столь пространного царства, какова Россия»
+                    <span class="quote-author">— М. Невзоров</span>
+                </div>
+
+                <div class="quote-box">
+                    «Припоминая, как мы с высоты нижегородского кремля любовались видом двигавшегося перед нами могучего потока и перспективой равнинной заволжской дали, мы готовы думать, что и древние основатели Нижнего, русские люди XIII века, тоже давали себе досуг постоять перед этим ландшафтом и, между прочим, под его обаянием решили основать укрепленный город при <span class="vocab-highlight" title="Место, где две реки соединяются в одну">слия́нии</span> Оки и Волги»
+                    <span class="quote-author">— В.О. Ключевский</span>
+                </div>
+
+                <div class="quote-box">
+                    «Этот царственно поставленный над всем востоком России город совсем закружил наши головы. Как упоительны его <span class="vocab-highlight" title="Очень широкие, огромные пространства, которым не видно конца">необозри́мые да́ли</span>! Мы захлебывались от восхищения ими, и перед нашими глазами вставала живая история старой Руси»
+                    <span class="quote-author">— И.Е. Репин</span>
+                </div>
+
+                <div class="quote-box">
+                    «В легкой дымке уже издали стал показываться Нижний Новгород. Все яснее и яснее вырисовывались террасы домов, сады, Кремль, весь красивейший амфитеатр Нижнего, живописно спускающийся к Волге и Оке»
+                    <span class="quote-author">— А.П. Остроумова-Лебедева</span>
+                </div>
+
+                <div class="quote-box">
+                    «На рассвете я вышел на палубу… И вдруг – чудо! Древний град вырос на волжском берегу… Нижний Новгород… Ни один город на Волге не взволновал меня так»
+                    <span class="quote-author">— И. Глазунов</span>
+                </div>
+
+                <div class="quote-box">
+                    «Местоположение Нижнего Новгорода красивее всего виденного мною в России. Перед вами не низкие холмы, пологими скатами бегущие вдоль реки, но настоящая гора, образующая могучий мыс при слиянии Волги и Оки. На этой-то горе выстроен Нижний Новгород, господствующий над необъятной, как море, равниной»
+                    <span class="quote-author">— А. де Кюстин</span>
+                </div>
+
+                <div class="quote-box">
+                    «Нижний Новгород стоит на <span class="vocab-highlight" title="Высокое место, гора или высокий холм">возвы́шенности</span>, которая после бесконечной вереницы равнин, проплывавших мимо нас, создает впечатление настоящей горы»
+                    <span class="quote-author">— Т. Готье</span>
+                </div>
+            </div>
+
+            <!-- Часть 2 -->
+            <div class="tab-panel" id="tab-part2">
+                <h3>Откос (Верхне-Волжская набережная) – одно из самых любимых пространств нижегородцев и гостей города</h3>
+                <p>Верхне-Волжская набережная расположена на почти стометровой полосе над Волгой. В центре Откоса по крутому зеленому склону раскинулся сад-парк, который был разбит почти два века назад. Он был назван – Александровским.</p>
+                
+                <p>История его возникновения заслуживает особого внимания. О ней можно узнать из книги А.И. Де́львига, опубликованной в 1912–1913 гг. Андрей Иванович Дельвиг (1813–1887), двоюродный брат Антона Дельвига, лицейского друга А.С. Пушкина, с 1 июня 1844 года занимал должность начальника работ по устройству Нижнего Новгорода. В книге «Мои воспоминания» несколько глав посвящены Нижнему Новгороду. В них представлен обширный фактический материал о меняющемся облике города и особенностях жизни нижегородцев.</p>
+                
+                <p>Не случайно на фрагменты из книги А.И. Дельвига ссылаются литературоведы, краеведы, историки, архитекторы и др. В «Моих воспоминаниях» А.И. Дельвиг подробно говорит о посещении Николаем I Нижнего Новгорода, о распоряжениях, отданных относительно перепланировки самого красивого пространства города – Откоса, о разбивке парка-сада на склоне, который был назван в честь жены Николая I – Александры Федоровны. Верхне-Волжская набережная – Откос – <span class="vocab-highlight" title="Сделать удобным и красивым для жизни и прогулок">благоустро́ена</span> в сороковые годы XIX века. Тогда были засыпаны <span class="vocab-highlight" title="Глубокая длинная яма на поверхности земли">овра́ги</span>, выровнены склоны, а с западного и восточного концов Откоса проложены вниз два <span class="vocab-highlight" title="Дорога, которая спускается сверху вниз">съе́зда</span> – Георгиевский и Казанский.</p>
+                
+                <p>Андрей Иванович Дельвиг приводит любопытный факт в своей книге. Николай I не только был восхищен местоположением Нижнего Новгорода, красотой, бескрайними просторами, но и пожелал здесь поселиться: «Между прочим в повелениях было указано на два места кремлевской стены, в которых должно было устроить две башни с небольшими в них помещениями, из коих одна предназначена для Императора, а другая для Императрицы Александры Федоровны. Государь сказал тогда, что он после 25 лет царствования передаст <span class="vocab-highlight" title="Трон монарха; власть императора или царя">престо́л</span> Наследнику и поселится в этих башнях».</p>
+                
+                <p>Откос был воспет в стихах и прозе: именно отсюда перед глазами открываются заволжские дали, междуречья Оки и Волги, знаменитая стрелка, канатная дорога, город Бор…</p>
+                
+                <div class="quote-box">
+                    Широта, широта без края.<br>
+                    Глаз влюбленных не отведешь…<br>
+                    Вся Россия моя такая.<br>
+                    Здесь сильнее ее узнаешь.
+                    <span class="quote-author">— Т. Ященко. «Горьковский Откос»</span>
+                </div>
+
+                <p>Рассматривая пространство, открывающееся взору, французский путешественник Т. Готье тоже выделяет волжский размах, красоту русской природы: «…я открыл безграничную панораму, великолепнейший вид: по слегка волнистым равнинам… широкими кольцами извивалась Волга… На берегу реки с моей стороны глаз различал несколько домиков, отсюда они казались еще меньше, чем знаменитые нюрнбергские игрушечные деревни в коробках… Это был поистине русский пейзаж».</p>
+            </div>
+
+            <!-- Словарь -->
+            <div class="tab-panel" id="tab-glossary">
+                <h3>Словарь трудных слов с ударениями (уровень А2–В1)</h3>
+                <div class="glossary-grid">
+                    <div class="glossary-item">
+                        <div class="glossary-word">слия́ние (рек)</div>
+                        <div class="glossary-def">Место, где две реки соединяются вместе в одну большую реку (например, Ока впадает в Волгу).</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">возвы́шенность</div>
+                        <div class="glossary-def">Высокий участок земли, гора или высокий холм над равниной.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">перепа́д высо́т</div>
+                        <div class="glossary-def">Большая разница между самым высоким и самым низким местом города.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">благоустро́ить</div>
+                        <div class="glossary-def">Сделать улицу, парк или город красивым, чистым и удобным для людей.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">съезд</div>
+                        <div class="glossary-def">Дорога, по которой можно спуститься с высокой горы вниз к реке.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">овра́г</div>
+                        <div class="glossary-def">Глубокая длинная яма на земле, которая мешала строить дороги.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">престо́л</div>
+                        <div class="glossary-def">Трон и власть царя или императора.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">необозри́мые да́ли</div>
+                        <div class="glossary-def">Очень большие, широкие пространства, которым не видно конца.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЗАДАНИЕ 1: Выбор одного правильного ответа -->
+    <article class="task-card" id="task-1">
+        <div class="task-header">
+            <span class="task-badge">Задание 1 из 6 • Выбор ответа</span>
+            <span class="task-score-pill" id="score-task-1">0 / 3 балла</span>
+        </div>
+        <h2 class="task-title">Понимание основных фактов текста</h2>
+        <p class="task-instruction">Выберите один правильный вариант ответа для каждого вопроса.</p>
+
+        <div class="mc-question" data-q="q1" data-correct="b">
+            <div class="mc-question-text">1. Кто основал Нижний Новгород в XIII веке?</div>
+            <div class="mc-options">
+                <label class="mc-option"><input type="radio" name="q1" value="a"> Император Николай I</label>
+                <label class="mc-option"><input type="radio" name="q1" value="b"> Великий князь Георгий Всеволодович</label>
+                <label class="mc-option"><input type="radio" name="q1" value="c"> Инженер Андрей Иванович Дельвиг</label>
+            </div>
+            <div class="explanation-box" id="exp-q1"></div>
+        </div>
+
+        <div class="mc-question" data-q="q2" data-correct="c">
+            <div class="mc-question-text">2. Какая разница высот между нагорной и заречной частями Нижнего Новгорода?</div>
+            <div class="mc-options">
+                <label class="mc-option"><input type="radio" name="q2" value="a"> Около пятидесяти метров</label>
+                <label class="mc-option"><input type="radio" name="q2" value="b"> Ровно двадцать пять метров</label>
+                <label class="mc-option"><input type="radio" name="q2" value="c"> Более ста метров</label>
+            </div>
+            <div class="explanation-box" id="exp-q2"></div>
+        </div>
+
+        <div class="mc-question" data-q="q3" data-correct="a">
+            <div class="mc-question-text">3. В честь кого был назван Александровский сад на склоне Откоса?</div>
+            <div class="mc-options">
+                <label class="mc-option"><input type="radio" name="q3" value="a"> В честь жены императора Николая I — Александры Федоровны</label>
+                <label class="mc-option"><input type="radio" name="q3" value="b"> В честь великого русского поэта Александра Сергеевича Пушкина</label>
+                <label class="mc-option"><input type="radio" name="q3" value="c"> В честь друга Пушкина — поэта Антона Дельвига</label>
+            </div>
+            <div class="explanation-box" id="exp-q3"></div>
+        </div>
+
+        <div class="task-actions">
+            <button class="btn-check" onclick="checkTask1()">Проверить задание 1</button>
+            <button class="btn-reset" onclick="resetTask1()">Сбросить</button>
+        </div>
+    </article>
+
+    <!-- ЗАДАНИЕ 2: Правда / Неправда -->
+    <article class="task-card" id="task-2">
+        <div class="task-header">
+            <span class="task-badge">Задание 2 из 6 • Правда или неправда?</span>
+            <span class="task-score-pill" id="score-task-2">0 / 4 балла</span>
+        </div>
+        <h2 class="task-title">Верно или неверно?</h2>
+        <p class="task-instruction">Прочитайте утверждения и определите, соответствуют ли они тексту.</p>
+
+        <div class="tf-item" data-tf="tf1" data-correct="false">
+            <div class="tf-statement">1. Нижний Новгород находится на абсолютно ровной территории, где совсем нет гор и холмов.</div>
+            <div class="tf-buttons">
+                <button type="button" class="tf-btn" data-val="true" onclick="selectTF(this)">Правда</button>
+                <button type="button" class="tf-btn" data-val="false" onclick="selectTF(this)">Неправда</button>
+            </div>
+            <div class="explanation-box" id="exp-tf1"></div>
+        </div>
+
+        <div class="tf-item" data-tf="tf2" data-correct="true">
+            <div class="tf-statement">2. Андрей Иванович Дельвиг был двоюродным братом Антона Дельвига, друга А.С. Пушкина.</div>
+            <div class="tf-buttons">
+                <button type="button" class="tf-btn" data-val="true" onclick="selectTF(this)">Правда</button>
+                <button type="button" class="tf-btn" data-val="false" onclick="selectTF(this)">Неправда</button>
+            </div>
+            <div class="explanation-box" id="exp-tf2"></div>
+        </div>
+
+        <div class="tf-item" data-tf="tf3" data-correct="false">
+            <div class="tf-statement">3. Император Николай I приказал построить для себя большой деревянный дворец на берегу Оки.</div>
+            <div class="tf-buttons">
+                <button type="button" class="tf-btn" data-val="true" onclick="selectTF(this)">Правда</button>
+                <button type="button" class="tf-btn" data-val="false" onclick="selectTF(this)">Неправда</button>
+            </div>
+            <div class="explanation-box" id="exp-tf3"></div>
+        </div>
+
+        <div class="tf-item" data-tf="tf4" data-correct="true">
+            <div class="tf-statement">4. С Верхне-Волжской набережной (Откоса) можно увидеть реку Волгу, знаменитую стрелку и город Бор.</div>
+            <div class="tf-buttons">
+                <button type="button" class="tf-btn" data-val="true" onclick="selectTF(this)">Правда</button>
+                <button type="button" class="tf-btn" data-val="false" onclick="selectTF(this)">Неправда</button>
+            </div>
+            <div class="explanation-box" id="exp-tf4"></div>
+        </div>
+
+        <div class="task-actions">
+            <button class="btn-check" onclick="checkTask2()">Проверить задание 2</button>
+            <button class="btn-reset" onclick="resetTask2()">Сбросить</button>
+        </div>
+    </article>
+
+    <!-- ЗАДАНИЕ 3: Сопоставление (Кто это сказал / сделал?) -->
+    <article class="task-card" id="task-3">
+        <div class="task-header">
+            <span class="task-badge">Задание 3 из 6 • Сопоставление</span>
+            <span class="task-score-pill" id="score-task-3">0 / 4 балла</span>
+        </div>
+        <h2 class="task-title">Кто это сказал или сделал?</h2>
+        <p class="task-instruction">Соедините высказывание или исторический факт с именем известного человека из текста.</p>
+
+        <div class="match-row" data-match="m1" data-correct="repin">
+            <div class="match-prompt">1. Восхищался «необозримыми далями» города и говорил, что здесь «вставала живая история старой Руси».</div>
+            <select class="quiz-select" id="sel-m1">
+                <option value="">— Выберите автора —</option>
+                <option value="kluchevsky">В.О. Ключевский (историк)</option>
+                <option value="repin">И.Е. Репин (художник)</option>
+                <option value="gautier">Т. Готье (французский путешественник)</option>
+                <option value="nikolai">Император Николай I</option>
+            </select>
+        </div>
+
+        <div class="match-row" data-match="m2" data-correct="gautier">
+            <div class="match-prompt">2. Сравнил маленькие домики на берегу Волги с игрушечными деревнями в коробках.</div>
+            <select class="quiz-select" id="sel-m2">
+                <option value="">— Выберите автора —</option>
+                <option value="kluchevsky">В.О. Ключевский (историк)</option>
+                <option value="repin">И.Е. Репин (художник)</option>
+                <option value="gautier">Т. Готье (французский путешественник)</option>
+                <option value="nikolai">Император Николай I</option>
+            </select>
+        </div>
+
+        <div class="match-row" data-match="m3" data-correct="kluchevsky">
+            <div class="match-prompt">3. Думал, что древние основатели города в XIII веке тоже любовались этим пейзажем перед тем, как построить город.</div>
+            <select class="quiz-select" id="sel-m3">
+                <option value="">— Выберите автора —</option>
+                <option value="kluchevsky">В.О. Ключевский (историк)</option>
+                <option value="repin">И.Е. Репин (художник)</option>
+                <option value="gautier">Т. Готье (французский путешественник)</option>
+                <option value="nikolai">Император Николай I</option>
+            </select>
+        </div>
+
+        <div class="match-row" data-match="m4" data-correct="nikolai">
+            <div class="match-prompt">4. Хотел передать престол наследнику после 25 лет царствования и жить в башне кремлевской стены.</div>
+            <select class="quiz-select" id="sel-m4">
+                <option value="">— Выберите автора —</option>
+                <option value="kluchevsky">В.О. Ключевский (историк)</option>
+                <option value="repin">И.Е. Репин (художник)</option>
+                <option value="gautier">Т. Готье (французский путешественник)</option>
+                <option value="nikolai">Император Николай I</option>
+            </select>
+        </div>
+
+        <div class="task-actions">
+            <button class="btn-check" onclick="checkTask3()">Проверить задание 3</button>
+            <button class="btn-reset" onclick="resetTask3()">Сбросить</button>
+        </div>
+    </article>
+
+    <!-- ЗАДАНИЕ 4: Заполнение пропусков -->
+    <article class="task-card" id="task-4">
+        <div class="task-header">
+            <span class="task-badge">Задание 4 из 6 • Заполнение пропусков</span>
+            <span class="task-score-pill" id="score-task-4">0 / 5 баллов</span>
+        </div>
+        <h2 class="task-title">История благоустройства Откоса</h2>
+        <p class="task-instruction">Вставьте подходящие по смыслу и грамматике слова из банка слов в краткий пересказ второй части текста.</p>
+
+        <div class="word-bank">
+            <div class="word-bank-title">Банк слов для справок:</div>
+            <div class="word-chips">
+                <span class="word-chip">овраги</span>
+                <span class="word-chip">съезда</span>
+                <span class="word-chip">воспоминания</span>
+                <span class="word-chip">склоне</span>
+                <span class="word-chip">набережная</span>
+            </div>
+        </div>
+
+        <div class="cloze-text">
+            Верхне-Волжская 
+            <select class="cloze-select" id="c1" data-correct="набережная">
+                <option value="">[ 1 ]</option>
+                <option value="овраги">овраги</option>
+                <option value="набережная">набережная</option>
+                <option value="склоне">склоне</option>
+                <option value="съезда">съезда</option>
+                <option value="воспоминания">воспоминания</option>
+            </select>
+            (Откос) — одно из самых красивых мест Нижнего Новгорода. Её благоустроили в 1840-е годы. Тогда рабочие засыпали глубокие 
+            <select class="cloze-select" id="c2" data-correct="овраги">
+                <option value="">[ 2 ]</option>
+                <option value="овраги">овраги</option>
+                <option value="набережная">набережная</option>
+                <option value="склоне">склоне</option>
+                <option value="съезда">съезда</option>
+                <option value="воспоминания">воспоминания</option>
+            </select>, 
+            выровняли землю и построили вниз два удобных 
+            <select class="cloze-select" id="c3" data-correct="съезда">
+                <option value="">[ 3 ]</option>
+                <option value="овраги">овраги</option>
+                <option value="набережная">набережная</option>
+                <option value="склоне">склоне</option>
+                <option value="съезда">съезда</option>
+                <option value="воспоминания">воспоминания</option>
+            </select> 
+            — Георгиевский и Казанский. На крутом зеленом 
+            <select class="cloze-select" id="c4" data-correct="склоне">
+                <option value="">[ 4 ]</option>
+                <option value="овраги">овраги</option>
+                <option value="набережная">набережная</option>
+                <option value="склоне">склоне</option>
+                <option value="съезда">съезда</option>
+                <option value="воспоминания">воспоминания</option>
+            </select> 
+            появился Александровский сад. Подробно об этом написал инженер А.И. Дельвиг в своей книге «Мои 
+            <select class="cloze-select" id="c5" data-correct="воспоминания">
+                <option value="">[ 5 ]</option>
+                <option value="овраги">овраги</option>
+                <option value="набережная">набережная</option>
+                <option value="склоне">склоне</option>
+                <option value="съезда">съезда</option>
+                <option value="воспоминания">воспоминания</option>
+            </select>».
+        </div>
+
+        <div class="task-actions">
+            <button class="btn-check" onclick="checkTask4()">Проверить задание 4</button>
+            <button class="btn-reset" onclick="resetTask4()">Сбросить</button>
+        </div>
+    </article>
+
+    <!-- ЗАДАНИЕ 5: Хронологический порядок -->
+    <article class="task-card" id="task-5">
+        <div class="task-header">
+            <span class="task-badge">Задание 5 из 6 • Хронология</span>
+            <span class="task-score-pill" id="score-task-5">0 / 1 балл</span>
+        </div>
+        <h2 class="task-title">Восстановите правильный порядок событий</h2>
+        <p class="task-instruction">Используйте кнопки ▲ (вверх) и ▼ (вниз), чтобы расположить события от самого раннего (1) к самому позднему (4).</p>
+
+        <div class="order-list" id="order-list">
+            <!-- Элементы перемешаны изначально -->
+            <div class="order-item" data-step="3">
+                <span class="order-number">1</span>
+                <span class="order-text">1 июня 1844 года А.И. Дельвиг стал начальником работ по устройству Нижнего Новгорода.</span>
+                <div class="order-controls">
+                    <button type="button" class="order-btn" onclick="moveItem(this, -1)" title="Вверх">▲</button>
+                    <button type="button" class="order-btn" onclick="moveItem(this, 1)" title="Вниз">▼</button>
+                </div>
+            </div>
+
+            <div class="order-item" data-step="1">
+                <span class="order-number">2</span>
+                <span class="order-text">В XIII веке великий князь Георгий Всеволодович основал Нижний Новгород при слиянии Оки и Волги.</span>
+                <div class="order-controls">
+                    <button type="button" class="order-btn" onclick="moveItem(this, -1)" title="Вверх">▲</button>
+                    <button type="button" class="order-btn" onclick="moveItem(this, 1)" title="Вниз">▼</button>
+                </div>
+            </div>
+
+            <div class="order-item" data-step="4">
+                <span class="order-number">3</span>
+                <span class="order-text">В 1912–1913 годах была опубликована книга А.И. Дельвига «Мои воспоминания».</span>
+                <div class="order-controls">
+                    <button type="button" class="order-btn" onclick="moveItem(this, -1)" title="Вверх">▲</button>
+                    <button type="button" class="order-btn" onclick="moveItem(this, 1)" title="Вниз">▼</button>
+                </div>
+            </div>
+
+            <div class="order-item" data-step="2">
+                <span class="order-number">4</span>
+                <span class="order-text">В 1840-е годы император Николай I посетил город и распорядился благоустроить Откос.</span>
+                <div class="order-controls">
+                    <button type="button" class="order-btn" onclick="moveItem(this, -1)" title="Вверх">▲</button>
+                    <button type="button" class="order-btn" onclick="moveItem(this, 1)" title="Вниз">▼</button>
+                </div>
+            </div>
+        </div>
+        <div class="explanation-box" id="exp-order"></div>
+
+        <div class="task-actions">
+            <button class="btn-check" onclick="checkTask5()">Проверить задание 5</button>
+            <button class="btn-reset" onclick="resetTask5()">Сбросить</button>
+        </div>
+    </article>
+
+    <!-- ЗАДАНИЕ 6: Лексика текста -->
+    <article class="task-card" id="task-6">
+        <div class="task-header">
+            <span class="task-badge">Задание 6 из 6 • Лексика текста</span>
+            <span class="task-score-pill" id="score-task-6">0 / 4 балла</span>
+        </div>
+        <h2 class="task-title">Что значат эти слова из текста?</h2>
+        <p class="task-instruction">Подберите правильное объяснение для каждого слова или словосочетания.</p>
+
+        <div class="match-row" data-vocab="v1" data-correct="confluence">
+            <div class="match-prompt"><strong>1. Слия́ние рек</strong></div>
+            <select class="quiz-select" id="sel-v1">
+                <option value="">— Выберите значение —</option>
+                <option value="hill">Высокий участок земли, гора или холм</option>
+                <option value="confluence">Место, где две реки соединяются в одну</option>
+                <option value="renovate">Сделать место красивым и удобным для жизни</option>
+                <option value="descent">Дорога, по которой спускаются с горы вниз</option>
+            </select>
+        </div>
+
+        <div class="match-row" data-vocab="v2" data-correct="hill">
+            <div class="match-prompt"><strong>2. Возвы́шенность</strong></div>
+            <select class="quiz-select" id="sel-v2">
+                <option value="">— Выберите значение —</option>
+                <option value="hill">Высокий участок земли, гора или холм</option>
+                <option value="confluence">Место, где две реки соединяются в одну</option>
+                <option value="renovate">Сделать место красивым и удобным для жизни</option>
+                <option value="descent">Дорога, по которой спускаются с горы вниз</option>
+            </select>
+        </div>
+
+        <div class="match-row" data-vocab="v3" data-correct="renovate">
+            <div class="match-prompt"><strong>3. Благоустро́ить</strong></div>
+            <select class="quiz-select" id="sel-v3">
+                <option value="">— Выберите значение —</option>
+                <option value="hill">Высокий участок земли, гора или холм</option>
+                <option value="confluence">Место, где две реки соединяются в одну</option>
+                <option value="renovate">Сделать место красивым и удобным для жизни</option>
+                <option value="descent">Дорога, по которой спускаются с горы вниз</option>
+            </select>
+        </div>
+
+        <div class="match-row" data-vocab="v4" data-correct="descent">
+            <div class="match-prompt"><strong>4. Съезд</strong></div>
+            <select class="quiz-select" id="sel-v4">
+                <option value="">— Выберите значение —</option>
+                <option value="hill">Высокий участок земли, гора или холм</option>
+                <option value="confluence">Место, где две реки соединяются в одну</option>
+                <option value="renovate">Сделать место красивым и удобным для жизни</option>
+                <option value="descent">Дорога, по которой спускаются с горы вниз</option>
+            </select>
+        </div>
+
+        <div class="task-actions">
+            <button class="btn-check" onclick="checkTask6()">Проверить задание 6</button>
+            <button class="btn-reset" onclick="resetTask6()">Сбросить</button>
+        </div>
+    </article>
+
+    <!-- ИТОГОВЫЙ БЛОК РЕЗУЛЬТАТОВ -->
+    <section class="final-summary-card">
+        <button class="btn-final" onclick="calculateFinalResult()">Показать общий результат</button>
+
+        <div class="final-result-box" id="final-result-box">
+            <div class="score-circle">
+                <span class="score-percent" id="final-percent">0%</span>
+                <span class="score-raw" id="final-raw">0 / 21</span>
+            </div>
+            <h3 class="praise-title" id="praise-title">Отличная работа!</h3>
+            <div class="recommendation-text" id="recommendation-text"></div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Хранение текущих баллов за каждое из 6 заданий (максимум: 3 + 4 + 4 + 5 + 1 + 4 = 21 балл)
+    const scores = {
+        task1: 0,
+        task2: 0,
+        task3: 0,
+        task4: 0,
+        task5: 0,
+        task6: 0
+    };
+    const MAX_SCORE = 21;
+
+    // Обновление верхней шкалы прогресса
+    function updateGlobalProgress() {
+        const total = Object.values(scores).reduce((acc, val) => acc + val, 0);
+        document.getElementById('progress-score').textContent = total;
+        const pct = Math.round((total / MAX_SCORE) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    // Управление сворачиваемым блоком текста
+    const toggleBtn = document.getElementById('toggle-reading-btn');
+    const readingContent = document.getElementById('reading-content');
+    const toggleIcon = document.getElementById('toggle-icon');
+
+    toggleBtn.addEventListener('click', () => {
+        const isCollapsed = readingContent.classList.toggle('collapsed');
+        toggleBtn.setAttribute('aria-expanded', !isCollapsed);
+        toggleIcon.textContent = isCollapsed ? 'Развернуть ▼' : 'Свернуть ▲';
+    });
+
+    // Переключение вкладок внутри блока текста (Часть 1, Часть 2, Словарь)
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            
+            btn.classList.add('active');
+            const targetId = 'tab-' + btn.getAttribute('data-tab');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+
+    // ==========================================
+    // ЗАДАНИЕ 1: Выбор одного правильного ответа
+    // ==========================================
+    const task1Explanations = {
+        q1: {
+            ok: "Верно! В тексте М. Невзорова и В.О. Ключевского указано, что город основал великий князь Георгий Всеволодович в XIII веке.",
+            err: "Неверно. Посмотрите в 1-й части текста: город построил великий князь Георгий Всеволодович."
+        },
+        q2: {
+            ok: "Правильно! Разница высотных отметок нагорной и заречной частей достигает более ста метров.",
+            err: "Не совсем так. В первом абзаце текста сказано, что разница высот достигает более ста метров."
+        },
+        q3: {
+            ok: "Отлично! Парк на склоне Откоса был назван Александровским в честь жены Николая I — императрицы Александры Федоровны.",
+            err: "Ошибка. В 2-й части текста говорится, что сад назвали в честь жены Николая I — Александры Федоровны."
+        }
+    };
+
+    function checkTask1() {
+        let taskScore = 0;
+        const questions = document.querySelectorAll('#task-1 .mc-question');
+
+        questions.forEach(qEl => {
+            const qName = qEl.getAttribute('data-q');
+            const correctVal = qEl.getAttribute('data-correct');
+            const selected = qEl.querySelector(`input[name="${qName}"]:checked`);
+            const expBox = document.getElementById('exp-' + qName);
+
+            // Сброс старых классов подсветки
+            qEl.querySelectorAll('.mc-option').forEach(opt => {
+                opt.classList.remove('is-correct', 'is-incorrect');
+            });
+
+            if (selected) {
+                const parentLabel = selected.closest('.mc-option');
+                if (selected.value === correctVal) {
+                    parentLabel.classList.add('is-correct');
+                    expBox.textContent = task1Explanations[qName].ok;
+                    expBox.className = 'explanation-box visible correct-exp';
+                    taskScore++;
+                } else {
+                    parentLabel.classList.add('is-incorrect');
+                    expBox.textContent = task1Explanations[qName].err;
+                    expBox.className = 'explanation-box visible error-exp';
+                }
+            } else {
+                expBox.textContent = "Пожалуйста, выберите один из вариантов ответа.";
+                expBox.className = 'explanation-box visible error-exp';
+            }
+        });
+
+        scores.task1 = taskScore;
+        document.getElementById('score-task-1').textContent = `${taskScore} / 3 балла`;
+        updateGlobalProgress();
+    }
+
+    function resetTask1() {
+        document.querySelectorAll('#task-1 input[type="radio"]').forEach(r => r.checked = false);
+        document.querySelectorAll('#task-1 .mc-option').forEach(opt => opt.classList.remove('is-correct', 'is-incorrect'));
+        document.querySelectorAll('#task-1 .explanation-box').forEach(box => box.className = 'explanation-box');
+        scores.task1 = 0;
+        document.getElementById('score-task-1').textContent = `0 / 3 балла`;
+        updateGlobalProgress();
+    }
+
+    // ==========================================
+    // ЗАДАНИЕ 2: Правда / Неправда
+    // ==========================================
+    const task2Explanations = {
+        tf1: {
+            ok: "Верно! Это неправда. Хотя город стоит на Русской равнине, на его территории есть крутые горы и перепады высот более 100 метров.",
+            err: "Ошибка! В тексте написано, что в городе есть перепады высот более ста метров и крутое нагорье."
+        },
+        tf2: {
+            ok: "Правильно! Андрей Иванович Дельвиг действительно был двоюродным братом поэта Антона Дельвига.",
+            err: "Неверно. В 2-й части текста прямо указано, что А.И. Дельвиг — двоюродный брат Антона Дельвига, друга А.С. Пушкина."
+        },
+        tf3: {
+            ok: "Верно! Это неправда. Николай I хотел устроить небольшие помещения в двух башнях каменной кремлевской стены, а не строить деревянный дворец.",
+            err: "Ошибка! Николай I приказал устроить помещения в двух башнях кремлевской стены."
+        },
+        tf4: {
+            ok: "Правильно! С Откоса открываются виды на Волгу, стрелку (слияние рек) и город Бор.",
+            err: "Неверно. В конце 2-й части текста перечислены все эти объекты, которые видны с Откоса."
+        }
+    };
+
+    function selectTF(btn) {
+        const container = btn.closest('.tf-buttons');
+        container.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+
+    function checkTask2() {
+        let taskScore = 0;
+        const items = document.querySelectorAll('#task-2 .tf-item');
+
+        items.forEach(item => {
+            const id = item.getAttribute('data-tf');
+            const correctVal = item.getAttribute('data-correct');
+            const selectedBtn = item.querySelector('.tf-btn.selected');
+            const expBox = document.getElementById('exp-' + id);
+
+            item.classList.remove('is-correct', 'is-incorrect');
+
+            if (selectedBtn) {
+                const userVal = selectedBtn.getAttribute('data-val');
+                if (userVal === correctVal) {
+                    item.classList.add('is-correct');
+                    expBox.textContent = task2Explanations[id].ok;
+                    expBox.className = 'explanation-box visible correct-exp';
+                    taskScore++;
+                } else {
+                    item.classList.add('is-incorrect');
+                    expBox.textContent = task2Explanations[id].err;
+                    expBox.className = 'explanation-box visible error-exp';
+                }
+            } else {
+                expBox.textContent = "Выберите «Правда» или «Неправда».";
+                expBox.className = 'explanation-box visible error-exp';
+            }
+        });
+
+        scores.task2 = taskScore;
+        document.getElementById('score-task-2').textContent = `${taskScore} / 4 балла`;
+        updateGlobalProgress();
+    }
+
+    function resetTask2() {
+        document.querySelectorAll('#task-2 .tf-item').forEach(item => {
+            item.classList.remove('is-correct', 'is-incorrect');
+            item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+        });
+        document.querySelectorAll('#task-2 .explanation-box').forEach(box => box.className = 'explanation-box');
+        scores.task2 = 0;
+        document.getElementById('score-task-2').textContent = `0 / 4 балла`;
+        updateGlobalProgress();
+    }
+
+    // ==========================================
+    // ЗАДАНИЕ 3: Сопоставление (Кто это сказал?)
+    // ==========================================
+    function checkTask3() {
+        let taskScore = 0;
+        const rows = document.querySelectorAll('#task-3 .match-row');
+
+        rows.forEach(row => {
+            const correctVal = row.getAttribute('data-correct');
+            const select = row.querySelector('select');
+            row.classList.remove('is-correct', 'is-incorrect');
+
+            if (select.value === correctVal) {
+                row.classList.add('is-correct');
+                taskScore++;
+            } else {
+                row.classList.add('is-incorrect');
+            }
+        });
+
+        scores.task3 = taskScore;
+        document.getElementById('score-task-3').textContent = `${taskScore} / 4 балла`;
+        updateGlobalProgress();
+    }
+
+    function resetTask3() {
+        document.querySelectorAll('#task-3 .match-row').forEach(row => {
+            row.classList.remove('is-correct', 'is-incorrect');
+            row.querySelector('select').value = "";
+        });
+        scores.task3 = 0;
+        document.getElementById('score-task-3').textContent = `0 / 4 балла`;
+        updateGlobalProgress();
+    }
+
+    // ==========================================
+    // ЗАДАНИЕ 4: Заполнение пропусков (Cloze)
+    // ==========================================
+    function checkTask4() {
+        let taskScore = 0;
+        const selects = document.querySelectorAll('#task-4 .cloze-select');
+
+        selects.forEach(sel => {
+            const correctVal = sel.getAttribute('data-correct');
+            sel.classList.remove('is-correct', 'is-incorrect');
+
+            if (sel.value === correctVal) {
+                sel.classList.add('is-correct');
+                taskScore++;
+            } else {
+                sel.classList.add('is-incorrect');
+            }
+        });
+
+        scores.task4 = taskScore;
+        document.getElementById('score-task-4').textContent = `${taskScore} / 5 баллов`;
+        updateGlobalProgress();
+    }
+
+    function resetTask4() {
+        document.querySelectorAll('#task-4 .cloze-select').forEach(sel => {
+            sel.classList.remove('is-correct', 'is-incorrect');
+            sel.value = "";
+        });
+        scores.task4 = 0;
+        document.getElementById('score-task-4').textContent = `0 / 5 баллов`;
+        updateGlobalProgress();
+    }
+
+    // ==========================================
+    // ЗАДАНИЕ 5: Хронологический порядок
+    // ==========================================
+    const initialOrderHTML = document.getElementById('order-list').innerHTML;
+
+    function updateOrderNumbers() {
+        const items = document.querySelectorAll('#order-list .order-item');
+        items.forEach((item, index) => {
+            item.querySelector('.order-number').textContent = index + 1;
+            const btns = item.querySelectorAll('.order-btn');
+            btns[0].disabled = (index === 0);
+            btns[1].disabled = (index === items.length - 1);
+        });
+    }
+
+    function moveItem(btn, direction) {
+        const item = btn.closest('.order-item');
+        const list = document.getElementById('order-list');
+        if (direction === -1 && item.previousElementSibling) {
+            list.insertBefore(item, item.previousElementSibling);
+        } else if (direction === 1 && item.nextElementSibling) {
+            list.insertBefore(item.nextElementSibling, item);
+        }
+        updateOrderNumbers();
+    }
+
+    function checkTask5() {
+        const items = document.querySelectorAll('#order-list .order-item');
+        const expBox = document.getElementById('exp-order');
+        let allCorrect = true;
+
+        items.forEach((item, index) => {
+            item.classList.remove('is-correct', 'is-incorrect');
+            const expectedStep = parseInt(item.getAttribute('data-step'), 10);
+            if (expectedStep === index + 1) {
+                item.classList.add('is-correct');
+            } else {
+                item.classList.add('is-incorrect');
+                allCorrect = false;
+            }
+        });
+
+        if (allCorrect) {
+            scores.task5 = 1;
+            expBox.textContent = "Прекрасно! Все исторические события выстроены в точном хронологическом порядке (XIII век → 1840-е гг. → 1844 г. → 1912–1913 гг.).";
+            expBox.className = "explanation-box visible correct-exp";
+        } else {
+            scores.task5 = 0;
+            expBox.textContent = "Некоторые события стоят не на своих местах. Подсказка: начните с XIII века и закончите публикацией книги в XX веке.";
+            expBox.className = "explanation-box visible error-exp";
+        }
+
+        document.getElementById('score-task-5').textContent = `${scores.task5} / 1 балл`;
+        updateGlobalProgress();
+    }
+
+    function resetTask5() {
+        const list = document.getElementById('order-list');
+        list.innerHTML = initialOrderHTML;
+        updateOrderNumbers();
+        document.getElementById('exp-order').className = 'explanation-box';
+        scores.task5 = 0;
+        document.getElementById('score-task-5').textContent = `0 / 1 балл`;
+        updateGlobalProgress();
+    }
+
+    // Инициализация номеров и кнопок при загрузке
+    updateOrderNumbers();
+
+    // ==========================================
+    // ЗАДАНИЕ 6: Лексика текста
+    // ==========================================
+    function checkTask6() {
+        let taskScore = 0;
+        const rows = document.querySelectorAll('#task-6 .match-row');
+
+        rows.forEach(row => {
+            const correctVal = row.getAttribute('data-correct');
+            const select = row.querySelector('select');
+            row.classList.remove('is-correct', 'is-incorrect');
+
+            if (select.value === correctVal) {
+                row.classList.add('is-correct');
+                taskScore++;
+            } else {
+                row.classList.add('is-incorrect');
+            }
+        });
+
+        scores.task6 = taskScore;
+        document.getElementById('score-task-6').textContent = `${taskScore} / 4 балла`;
+        updateGlobalProgress();
+    }
+
+    function resetTask6() {
+        document.querySelectorAll('#task-6 .match-row').forEach(row => {
+            row.classList.remove('is-correct', 'is-incorrect');
+            row.querySelector('select').value = "";
+        });
+        scores.task6 = 0;
+        document.getElementById('score-task-6').textContent = `0 / 4 балла`;
+        updateGlobalProgress();
+    }
+
+    // ==========================================
+    // ИТОГОВЫЙ ПОДСЧЕТ РЕЗУЛЬТАТОВ
+    // ==========================================
+    function calculateFinalResult() {
+        // Автоматически проверяем все задания перед итоговым подсчетом, если студент забыл нажать кнопку в карточке
+        checkTask1();
+        checkTask2();
+        checkTask3();
+        checkTask4();
+        checkTask5();
+        checkTask6();
+
+        const total = Object.values(scores).reduce((acc, val) => acc + val, 0);
+        const pct = Math.round((total / MAX_SCORE) * 100);
+
+        document.getElementById('final-percent').textContent = pct + '%';
+        document.getElementById('final-raw').textContent = `${total} / ${MAX_SCORE}`;
+
+        const praiseEl = document.getElementById('praise-title');
+        const recEl = document.getElementById('recommendation-text');
+
+        // Формируем персональную рекомендацию по частям текста
+        const part1Score = scores.task1 + scores.task3; // макс 7
+        const part2Score = scores.task2 + scores.task4 + scores.task5; // макс 10
+
+        let advice = "";
+        if (pct >= 85) {
+            praiseEl.textContent = "Блестящий результат! Вы отлично поняли текст!";
+            advice = "Вы прекрасно владеете лексикой уровня А2–В1 и внимательно прочитали обе части текста о Нижнем Новгороде и Верхне-Волжской набережной. Так держать!";
+        } else if (pct >= 60) {
+            praiseEl.textContent = "Хороший результат! Вы молодец!";
+            if (part1Score / 7 < part2Score / 10) {
+                advice = "Вы хорошо справились с историей Откоса, но советуем ещё раз перечитать <strong>Часть 1 («Местоположение города»)</strong> и обратить внимание на высказывания известных людей.";
+            } else {
+                advice = "Вы отлично поняли описание города, но рекомендуем повторить <strong>Часть 2 («Откос / Верхне-Волжская набережная»)</strong> — там есть важные детали об А.И. Дельвиге и Николае I.";
+            }
+        } else {
+            praiseEl.textContent = "Неплохое начало, но стоит потренироваться ещё!";
+            advice = "Откройте вкладку <strong>«Текст для чтения и словарь»</strong> в самом начале страницы, изучите значения новых слов с ударениями и попробуйте пройти задания ещё раз.";
+        }
+
+        recEl.innerHTML = advice;
+        const resultBox = document.getElementById('final-result-box');
+        resultBox.classList.add('visible');
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+</script>
+
+</body>
+</html>
